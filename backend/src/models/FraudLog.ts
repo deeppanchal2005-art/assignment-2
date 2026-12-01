@@ -40,7 +40,7 @@ const fraudLogSchema = new Schema<IFraudLog>(
   },
   {
     toJSON: {
-      transform(_doc, ret) {
+      transform(_doc, ret: Record<string, any>) {
         ret.id = ret._id.toString();
         ret.type = ret.eventType;
         ret.detectedAt = ret.createdAt;

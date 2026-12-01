@@ -1,122 +1,176 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { ToastProvider } from './contexts/ToastContext';
+import { DashboardLayout } from './components/layout/DashboardLayout';
+import { LoginPage } from './pages/auth/LoginPage';
+import { CustomerDashboard } from './pages/customer/CustomerDashboard';
+import { VerifyProductPage } from './pages/customer/VerifyProductPage';
+import { RewardsCatalogPage } from './pages/customer/RewardsCatalogPage';
+import { TransactionsPage } from './pages/customer/TransactionsPage';
+import { AdminDashboard } from './pages/admin/AdminDashboard';
+import { ProductsPage } from './pages/admin/ProductsPage';
+import { QRCodesPage } from './pages/admin/QRCodesPage';
+import { RewardsManagementPage } from './pages/admin/RewardsManagementPage';
+import { UsersPage } from './pages/admin/UsersPage';
+import { FraudAlertsPage } from './pages/admin/FraudAlertsPage';
+import { DealerDashboard } from './pages/dealer/DealerDashboard';
+import { DealerInventoryPage } from './pages/dealer/DealerInventoryPage';
+import { DealerPerformancePage } from './pages/dealer/DealerPerformancePage';
 
-function App() {
-  const [count, setCount] = useState(0)
+const RoleRedirect: React.FC = () => {
+  const { isAuthenticated, role, isLoading } = useAuth();
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 text-sm text-slate-500">
+        Loading workspace...
+      </div>
+    );
+  }
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  if (role === 'ADMIN') return <Navigate to="/admin" replace />;
+  if (role === 'DEALER') return <Navigate to="/dealer" replace />;
+  return <Navigate to="/customer" replace />;
+};
 
+const ProtectedShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { isAuthenticated, isLoading } = useAuth();
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 text-sm text-slate-500">
+        Loading...
+      </div>
+    );
+  }
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  return <DashboardLayout>{children}</DashboardLayout>;
+};
+
+export function App() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <BrowserRouter>
+      <ToastProvider>
+        <AuthProvider>
+          <Routes>
+            <Route path="/" element={<RoleRedirect />} />
+            <Route path="/login" element={<LoginPage />} />
 
-      <div className="ticks"></div>
+            {/* Customer Routes */}
+            <Route
+              path="/customer"
+              element={
+                <ProtectedShell>
+                  <CustomerDashboard />
+                </ProtectedShell>
+              }
+            />
+            <Route
+              path="/customer/verify"
+              element={
+                <ProtectedShell>
+                  <VerifyProductPage />
+                </ProtectedShell>
+              }
+            />
+            <Route
+              path="/customer/rewards"
+              element={
+                <ProtectedShell>
+                  <RewardsCatalogPage />
+                </ProtectedShell>
+              }
+            />
+            <Route
+              path="/customer/history"
+              element={
+                <ProtectedShell>
+                  <TransactionsPage />
+                </ProtectedShell>
+              }
+            />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+            {/* Admin Routes */}
+            <Route
+              path="/admin"
+              element={
+                <ProtectedShell>
+                  <AdminDashboard />
+                </ProtectedShell>
+              }
+            />
+            <Route
+              path="/admin/products"
+              element={
+                <ProtectedShell>
+                  <ProductsPage />
+                </ProtectedShell>
+              }
+            />
+            <Route
+              path="/admin/codes"
+              element={
+                <ProtectedShell>
+                  <QRCodesPage />
+                </ProtectedShell>
+              }
+            />
+            <Route
+              path="/admin/rewards"
+              element={
+                <ProtectedShell>
+                  <RewardsManagementPage />
+                </ProtectedShell>
+              }
+            />
+            <Route
+              path="/admin/users"
+              element={
+                <ProtectedShell>
+                  <UsersPage />
+                </ProtectedShell>
+              }
+            />
+            <Route
+              path="/admin/fraud"
+              element={
+                <ProtectedShell>
+                  <FraudAlertsPage />
+                </ProtectedShell>
+              }
+            />
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+            {/* Dealer Routes */}
+            <Route
+              path="/dealer"
+              element={
+                <ProtectedShell>
+                  <DealerDashboard />
+                </ProtectedShell>
+              }
+            />
+            <Route
+              path="/dealer/inventory"
+              element={
+                <ProtectedShell>
+                  <DealerInventoryPage />
+                </ProtectedShell>
+              }
+            />
+            <Route
+              path="/dealer/performance"
+              element={
+                <ProtectedShell>
+                  <DealerPerformancePage />
+                </ProtectedShell>
+              }
+            />
+
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </AuthProvider>
+      </ToastProvider>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;

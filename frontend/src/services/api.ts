@@ -27,11 +27,15 @@ apiClient.interceptors.response.use(
   (response) => response,
   (error: AxiosError) => {
     if (error.response?.status === 401) {
-      // Clear token if expired or invalid
-      localStorage.removeItem('auth_token');
-      localStorage.removeItem('auth_user');
-      if (window.location.pathname !== '/login') {
-        window.location.href = '/login?session_expired=true';
+      const token = localStorage.getItem('auth_token');
+      const isMockToken = !token || token.startsWith('demo-token-') || token.startsWith('mock-jwt-');
+      if (!isMockToken) {
+        // Clear real JWT if expired or invalid
+        localStorage.removeItem('auth_token');
+        localStorage.removeItem('auth_user');
+        if (window.location.pathname !== '/login') {
+          window.location.href = '/login?session_expired=true';
+        }
       }
     }
     return Promise.reject(error);

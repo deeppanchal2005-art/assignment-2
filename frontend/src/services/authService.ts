@@ -81,6 +81,7 @@ export const authService = {
   },
 
   async getCurrentUser(): Promise<User | null> {
+    const token = localStorage.getItem('auth_token');
     const cached = localStorage.getItem('auth_user');
     if (cached) {
       try {
@@ -88,6 +89,9 @@ export const authService = {
       } catch {
         // Continue to API check
       }
+    }
+    if (!token || token.startsWith('demo-token-') || token.startsWith('mock-jwt-')) {
+      return null;
     }
     try {
       const response = await apiClient.get<{ user: User }>('/auth/me');
@@ -97,7 +101,7 @@ export const authService = {
       }
       return null;
     } catch {
-      return cached ? JSON.parse(cached) : null;
+      return null;
     }
   },
 

@@ -29,7 +29,7 @@ const productSchema = new Schema<IProduct>(
   {
     timestamps: true,
     toJSON: {
-      transform(_doc, ret) {
+      transform(_doc, ret: Record<string, any>) {
         ret.id = ret._id.toString();
         ret.pointsPerProduct = ret.pointsPerUnit;
         delete ret.pointsPerUnit;

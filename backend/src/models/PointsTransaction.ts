@@ -26,7 +26,7 @@ const pointsTransactionSchema = new Schema<IPointsTransaction>(
   },
   {
     toJSON: {
-      transform(_doc, ret) {
+      transform(_doc, ret: Record<string, any>) {
         ret.id = ret._id.toString();
         ret.amount = ret.points;
         delete ret.points;

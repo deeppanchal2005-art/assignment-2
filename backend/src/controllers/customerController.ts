@@ -88,7 +88,7 @@ export const customerController = {
     try {
       const result = await rewardService.redeemReward(
         req.user!.id,
-        req.params.id,
+        req.params.id as string,
         req.body.shippingAddress
       );
       res.json(result);

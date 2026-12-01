@@ -251,7 +251,7 @@ export const adminController = {
 
   async getProductById(req: AuthRequest, res: Response, next: NextFunction) {
     try {
-      const product = await productService.getProductById(req.params.id);
+      const product = await productService.getProductById(req.params.id as string);
       res.json(product);
     } catch (err) {
       next(err);
@@ -260,7 +260,7 @@ export const adminController = {
 
   async updateProduct(req: AuthRequest, res: Response, next: NextFunction) {
     try {
-      const product = await productService.updateProduct(req.params.id, req.body);
+      const product = await productService.updateProduct(req.params.id as string, req.body);
       res.json(product);
     } catch (err) {
       next(err);
@@ -269,7 +269,7 @@ export const adminController = {
 
   async deleteProduct(req: AuthRequest, res: Response, next: NextFunction) {
     try {
-      const result = await productService.deleteProduct(req.params.id);
+      const result = await productService.deleteProduct(req.params.id as string);
       res.json(result);
     } catch (err) {
       next(err);
@@ -305,7 +305,7 @@ export const adminController = {
 
   async getCodeById(req: AuthRequest, res: Response, next: NextFunction) {
     try {
-      const code = await codeService.getCodeById(req.params.id);
+      const code = await codeService.getCodeById(req.params.id as string);
       res.json(code);
     } catch (err) {
       next(err);
@@ -314,7 +314,7 @@ export const adminController = {
 
   async updateCodeStatus(req: AuthRequest, res: Response, next: NextFunction) {
     try {
-      const code = await codeService.updateCodeStatus(req.params.id, req.body.status);
+      const code = await codeService.updateCodeStatus(req.params.id as string, req.body.status);
       res.json(code);
     } catch (err) {
       next(err);
@@ -323,7 +323,7 @@ export const adminController = {
 
   async exportBatch(req: AuthRequest, res: Response, next: NextFunction) {
     try {
-      const batch = await codeService.exportBatch(req.params.batchId);
+      const batch = await codeService.exportBatch(req.params.batchId as string);
       res.json(batch);
     } catch (err) {
       next(err);
@@ -351,7 +351,7 @@ export const adminController = {
 
   async updateReward(req: AuthRequest, res: Response, next: NextFunction) {
     try {
-      const reward = await rewardService.updateReward(req.params.id, req.body);
+      const reward = await rewardService.updateReward(req.params.id as string, req.body);
       res.json(reward);
     } catch (err) {
       next(err);
@@ -360,7 +360,7 @@ export const adminController = {
 
   async deleteReward(req: AuthRequest, res: Response, next: NextFunction) {
     try {
-      const result = await rewardService.deleteReward(req.params.id);
+      const result = await rewardService.deleteReward(req.params.id as string);
       res.json(result);
     } catch (err) {
       next(err);
@@ -382,7 +382,7 @@ export const adminController = {
 
   async updateFraudAlertStatus(req: AuthRequest, res: Response, next: NextFunction) {
     try {
-      const alert = await fraudService.updateFraudAlertStatus(req.params.id, req.body.status);
+      const alert = await fraudService.updateFraudAlertStatus(req.params.id as string, req.body.status);
       res.json(alert);
     } catch (err) {
       next(err);

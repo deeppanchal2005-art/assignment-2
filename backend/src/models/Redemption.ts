@@ -31,7 +31,7 @@ const redemptionSchema = new Schema<IRedemption>(
   {
     timestamps: true,
     toJSON: {
-      transform(_doc, ret) {
+      transform(_doc, ret: Record<string, any>) {
         ret.id = ret._id.toString();
         ret.pointsSpent = ret.pointsUsed;
         ret.requestedAt = ret.createdAt;
